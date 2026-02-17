@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi KB ANNAHDLIYIN</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #FFEB3B;
+            --accent: #FF5722;
+            --bg-color: #e0f7fa;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-image: radial-gradient(#ffffff 20%, transparent 20%), radial-gradient(#ffffff 20%, transparent 20%);
+            background-position: 0 0, 50px 50px;
+            background-size: 100px 100px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.932);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 5px solid #fff758;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "🌻⭐🌹⭐🌼⭐🌸⭐🌼⭐🌹⭐🌻";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 20px;
+            padding: 3;
+            background: #8BC34A;
+            z-index: 100;
+        }
+
+        .page { display: none; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .kid-icon { font-size: 60px; margin-bottom: 15px; display: block; filter: drop-shadow(2px 2px 2px #ccc); }
+
+        h1 { color: #000000; font-size: 2em; margin-top: 15px; text-shadow: 1px 1px #fff; }
+        .motto { font-style: italic; color: #555; margin: 20px 0; line-height: 1.6; font-size: 1.1em; background: #fffde7; padding: 10px; border-radius: 15px; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 8px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px #388E3C;
+            transition: all 0.2s;
+        }
+
+        .btn:active { transform: translateY(4px); box-shadow: 0 0px; }
+        .btn:disabled { background: #cfd8dc; box-shadow: 0 4px #b0bec5; cursor: not-allowed; }
+        .btn-orange { background: var(--accent); box-shadow: 0 4px #E64A19; }
+
+        .list-item {
+            background: #ffffff;
+            margin: 12px 0;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 3px dashed #A5D6A7;
+        }
+
+        .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 10px; }
+        .btn-small { padding: 8px 15px; font-size: 14px; margin: 2px; }
+        .btn-izin { background: #2196f3; box-shadow: 0 4px #1976d2; }
+        .btn-alpha { background: #f44336; box-shadow: 0 4px #d32f2f; }
+
+        .status-telat { color: #D32F2F; font-weight: bold; background: #FFEBEE; padding: 2px 8px; border-radius: 5px; }
+        .status-tepat { color: #2E7D32; font-weight: bold; background: #E8F5E9; padding: 2px 8px; border-radius: 5px; }
+        .status-badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 12px; color: white; margin-top: 5px; }
+
+        .logo-ypmnu { width: 80px; height: auto; filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1)); }
+        
+        .img-anak-sekolah {
+            position: absolute;
+            bottom: 20px;
+            height: 200px;
+            width: auto;
+            z-index: 5;
+        }
+
+        .img-anak-cowok { left: 10px; }
+        .img-anak-cewek { right: 10px; }
+
+        #page1 { padding-bottom: 160px; }
+
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 10px; border-radius: 10px; overflow: hidden; }
+        th, td { border: 1px solid #eee; padding: 10px; font-size: 13px; }
+        .th-guru { background: #4CAF50; color: white; }
+        .th-murid { background: #2196f3; color: rgb(255, 255, 255); }
+
+        .filter-box { background: #f9f9f9; padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 2px solid #ddd; }
+        select { padding: 10px; border-radius: 10px; border: 1px solid #ccc; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="page1" class="page active">
+        <img src="ypmnu.png" alt="Logo YPMNU" class="logo-ypmnu">
+        <h1>SELAMAT DATANG DI <br>KB ANNAHDLIYIN</h1>
+        <p class="motto">"KB ANNAHDLIYIN, tempat awal tumbuh kembang penuh cinta. Belajar sambil bermain, membentuk akhlak, kemandirian, dan masa depan cerah sejak langkah pertama anak."</p>
+        <button class="btn" onclick="showPage('page2')">Mulai Absensi ✨</button>
+        <img src="siswa.png" alt="Anak Cowok" class="img-anak-sekolah img-anak-cowok">
+        <img src="siswi.png" alt="Anak Cewek" class="img-anak-sekolah img-anak-cewek">
+    </div>
+
+    <div id="page2" class="page">
+        <div class="kid-icon">☺️☺️☺️</div>
+        <h2>Menu Utama</h2>
+        <button class="btn" onclick="showAbsensi('GURU')">🧕🏻 Absensi GURU</button>
+        <button class="btn btn-orange" onclick="showPage('page_pilihan_murid')">👨🏻‍🎓 Absensi MURID</button>
+        <br><br>
+        <button class="btn" style="background:#9c27b0; box-shadow: 0 4px #7b1fa2;" onclick="showRekapanHarian()">📅 Rekapan Hari Ini</button>
+        <button class="btn" style="background:#3f51b5; box-shadow: 0 4px #303f9f;" onclick="showPage('page_bulanan')">📊 Rekapan Bulanan</button>
+    </div>
+
+    <div id="page_pilihan_murid" class="page">
+        <div class="kid-icon">🎒</div>
+        <h2>Pilih Kelas</h2>
+        <button class="btn btn-orange" onclick="showAbsensi('PAUD A')">1. Kelas PAUD A</button>
+        <button class="btn btn-orange" onclick="showAbsensi('PAUD B')">2. Kelas PAUD B</button>
+        <br><br>
+        <button class="btn" onclick="showPage('page2')" style="background:#888;">Kembali</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="kid-icon">✏️</div>
+        <h2 id="title-absensi">Daftar Nama</h2>
+        <div id="info-jadwal" class="program-info"></div>
+        <div id="list-container"></div>
+        <button class="btn" onclick="showPage('page2')" style="background:#888;">Kembali</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="kid-icon">🗓️</div>
+        <h2>Rekapan Hari Ini</h2>
+        <p id="tgl-hari-ini" style="font-weight: bold;"></p>
+        <table>
+            <thead>
+                <tr style="background: #eee;">
+                    <th>Nama</th>
+                    <th>Status</th>
+                    <th>Waktu</th>
+                </tr>
+            </thead>
+            <tbody id="rekapHarianBody"></tbody>
+        </table>
+        <br>
+        <button class="btn" onclick="showPage('page2')" style="background:#888;">Kembali</button>
+    </div>
+
+    <div id="page_bulanan" class="page">
+        <div class="kid-icon">📈</div>
+        <h2>Rekapan Bulanan</h2>
+        
+        <div class="filter-box">
+            <label>Pilih Bulan:</label><br>
+            <select id="filterBulan" onchange="generateRekapBulanan()">
+                <option value="1">Januari</option><option value="2">Februari</option>
+                <option value="3">Maret</option><option value="4">April</option>
+                <option value="5">Mei</option><option value="6">Juni</option>
+                <option value="7">Juli</option><option value="8">Agustus</option>
+                <option value="9">September</option><option value="10">Oktober</option>
+                <option value="11">November</option><option value="12">Desember</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-small" onclick="setKategoriBulanan('GURU')">GURU</button>
+            <button class="btn btn-small btn-orange" onclick="setKategoriBulanan('PAUD A')">MURID PAUD A</button>
+            <button class="btn btn-small btn-orange" onclick="setKategoriBulanan('PAUD B')">MURID PAUD B</button>
+        </div>
+
+        <h3 id="judul-bulanan" style="margin-top:20px;">Pilih Kategori di Atas</h3>
+        <table id="tableBulanan">
+            <thead>
+                <tr id="headerBulanan">
+                    <th>Nama</th>
+                    <th>Hadir</th>
+                    <th>Izin</th>
+                    <th>Alpha</th>
+                </tr>
+            </thead>
+            <tbody id="rekapBulananBody"></tbody>
+        </table>
+        <br>
+        <button class="btn" onclick="showPage('page2')" style="background:#888;">Kembali</button>
+    </div>
+</div>
+
+<script>
+    const dataGuru = ["Bunda SITI SHOLICHA", "Bunda INDAHTUL LAILIYAH"];
+    const dataPaud = ["ARBYANZA OKTAVIAN WICAKSONO", "NISKALA SHABIRA GREESA MUHAYMI", "DZAKIRAH SALMA SALSABILA", "XAVIER ZAFRAN WINARKO", "ABIDZAR ALFAHREZY BIMASHAKA","MUHAMMAD RIVAL ARSYA","ALLYA ZIYA KIRANA","KIRANA SALSABILA AZZAHRA","MUHAMMAD DAVIN ALFIKRI","MUHAMMAD ELZAYN SYAKIEB","MUHAMMAD ABIMANYU REZQIANO ADYATAMA ARKANSYAH","ALBY ATHARRAIHAN","IBRAHIM KAREEM ALGHANIY"];
+    const dataBalita = ["SHANUM ANJANI PRAMESTI", "MIRZA KAFA BILLAH", "ARNESYA ZALIMA PUTRI", "ACMAD SANCAKA PUTRA MUHAYMI", "DAKSAYINI KHAZBIKA ILIANA","REYYANZA SADIRA DAHLAN","GEMA ANUGRAH RAMADHAN","MUHAMMAD RYUMA PAMBUDI","AHMAD GHANIE KHAN MULYO","BARRA ALI MASYHURI"];
+    
+    let dbAbsensi = JSON.parse(localStorage.getItem('absensi_kb')) || [];
+    let kategoriTerpilihBulanan = 'GURU';
+
+    // Inisialisasi Select Bulan ke bulan sekarang
+    document.getElementById('filterBulan').value = new Date().getMonth() + 1;
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    function getTanggalHariIni() {
+        return new Date().toLocaleDateString('id-ID');
+    }
+
+    function cekSudahAbsen(nama) {
+        const hariIni = getTanggalHariIni();
+        return dbAbsensi.some(item => item.nama === nama && item.tanggal === hariIni);
+    }
+
+    function showAbsensi(tipe) {
+        const container = document.getElementById('list-container');
+        const title = document.getElementById('title-absensi');
+        const info = document.getElementById('info-jadwal');
+        container.innerHTML = '';
+        info.innerHTML = '';
+
+        let list = (tipe === 'GURU') ? dataGuru : (tipe === 'PAUD' ? dataPaud : dataBalita);
+        title.innerText = "Absensi " + tipe;
+
+        const jamSekarang = new Date().getHours();
+        const isAutoAlpha = jamSekarang >= 10;
+
+        list.forEach(nama => {
+            const sudahAbsen = cekSudahAbsen(nama);
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            
+            let htmlContent = `<span><strong>${nama}</strong></span>`;
+            if (sudahAbsen) {
+                htmlContent += `<small style="color:#2196F3; margin-top:5px;">✓ Sudah Terabsen</small>`;
+            } else {
+                if (isAutoAlpha) {
+                    htmlContent += `<button class="btn btn-small btn-alpha" onclick="prosesAbsen('${nama}', '${tipe}', 'Alpha')">Konfirmasi Alpha (Lewat Jam 10)</button>`;
+                } else {
+                    htmlContent += `
+                        <div class="btn-group">
+                            <button class="btn btn-small" onclick="prosesAbsen('${nama}', '${tipe}', 'Hadir')">Hadir</button>
+                            <button class="btn btn-small btn-izin" onclick="prosesAbsen('${nama}', '${tipe}', 'Izin')">Izin</button>
+                        </div>`;
+                }
+            }
+            div.innerHTML = htmlContent;
+            container.appendChild(div);
+        });
+        showPage('page3');
+    }
+
+    function prosesAbsen(nama, tipe, status) {
+        const skrg = new Date();
+        const jam = skrg.getHours().toString().padStart(2, '0');
+        const mnt = skrg.getMinutes().toString().padStart(2, '0');
+        
+        dbAbsensi.push({
+            nama: nama,
+            subTipe: tipe, // GURU, PAUD, BALITA
+            waktu: jam + ":" + mnt,
+            tanggal: getTanggalHariIni(),
+            bulan: skrg.getMonth() + 1,
+            tahun: skrg.getFullYear(),
+            status: status
+        });
+
+        localStorage.setItem('absensi_kb', JSON.stringify(dbAbsensi));
+        alert("Berhasil!");
+        showPage('page2');
+    }
+
+    function showRekapanHarian() {
+        const tgl = getTanggalHariIni();
+        document.getElementById('tgl-hari-ini').innerText = "Tanggal: " + tgl;
+        const tbody = document.getElementById('rekapHarianBody');
+        tbody.innerHTML = '';
+
+        const dataHariIni = dbAbsensi.filter(item => item.tanggal === tgl);
+        
+        if(dataHariIni.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3">Belum ada absen hari ini</td></tr>';
+        } else {
+            dataHariIni.forEach(item => {
+                tbody.innerHTML += `<tr>
+                    <td>${item.nama}</td>
+                    <td>${item.status}</td>
+                    <td>${item.waktu}</td>
+                </tr>`;
+            });
+        }
+        showPage('page4');
+    }
+
+    function setKategoriBulanan(kat) {
+        kategoriTerpilihBulanan = kat;
+        generateRekapBulanan();
+    }
+
+    function generateRekapBulanan() {
+        const bln = parseInt(document.getElementById('filterBulan').value);
+        const tbody = document.getElementById('rekapBulananBody');
+        const judul = document.getElementById('judul-bulanan');
+        const header = document.getElementById('headerBulanan');
+        tbody.innerHTML = '';
+        
+        judul.innerText = "Rekap " + kategoriTerpilihBulanan + " (Bulan " + bln + ")";
+        header.style.background = (kategoriTerpilihBulanan === 'GURU') ? '#4CAF50' : '#2196f3';
+
+        let daftarNama = (kategoriTerpilihBulanan === 'GURU') ? dataGuru : (kategoriTerpilihBulanan === 'PAUD' ? dataPaud : dataBalita);
+
+        daftarNama.forEach(nama => {
+            const dataUser = dbAbsensi.filter(item => item.nama === nama && item.bulan === bln);
+            const hadir = dataUser.filter(i => i.status === 'Hadir').length;
+            const izin = dataUser.filter(i => i.status === 'Izin').length;
+            const alpha = dataUser.filter(i => i.status === 'Alpha').length;
+
+            tbody.innerHTML += `<tr>
+                <td style="text-align:left">${nama}</td>
+                <td>${hadir}</td>
+                <td>${izin}</td>
+                <td>${alpha}</td>
+            </tr>`;
+        });
+    }
+</script>
+
+</body>
+</html>
